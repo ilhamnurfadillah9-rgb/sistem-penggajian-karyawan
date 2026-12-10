@@ -29,12 +29,16 @@
                     <td>{{ $employee->jabatan }}</td>
                     <td class="text-end">Rp {{ number_format($employee->gaji_pokok, 0, ',', '.') }}</td>
                     <td>
-                        <form action="{{ route('employees.destroy', $employee) }}" method="POST"
-                              onsubmit="return confirm('Hapus data karyawan ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                        </form>
+                        <div class="d-flex gap-1">
+                            <a href="{{ route('employees.allowances.index', $employee) }}"
+                               class="btn btn-sm btn-info">Tunjangan</a>
+                            <form action="{{ route('employees.destroy', $employee) }}" method="POST"
+                                  onsubmit="return confirm('Hapus data karyawan ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             @empty
