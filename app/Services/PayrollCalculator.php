@@ -15,7 +15,10 @@ class PayrollCalculator
 
   public function hitungPotonganBpjs(Employee $employee): int
   {
-    return (int) round($employee->gaji_pokok * self::TARIF_BPJS);
+    // Dasar potongan: gaji pokok ditambah seluruh tunjangan
+    $dasar = $employee->gaji_pokok + $this->hitungTotalTunjangan($employee);
+
+    return (int) round($dasar * self::TARIF_BPJS);
   }
 
   public function hitungGajiBersih(Employee $employee): int
