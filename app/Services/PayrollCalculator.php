@@ -15,8 +15,9 @@ class PayrollCalculator
 
   public function hitungPotonganBpjs(Employee $employee): int
   {
-    // Dasar potongan: gaji pokok saja
-    $dasar = $employee->gaji_pokok;
+    // Dasar potongan: gaji pokok ditambah tunjangan jabatan (tunjangan tetap)
+    $tunjanganTetap = (int) $employee->allowances()->where('jenis', 'jabatan')->sum('nominal');
+    $dasar = $employee->gaji_pokok + $tunjanganTetap;
 
     return (int) round($dasar * self::TARIF_BPJS);
   }
