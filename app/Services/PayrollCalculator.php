@@ -25,10 +25,14 @@ class PayrollCalculator
     return (int) round($dasar * $this->tarifBpjs());
   }
 
-  public function hitungGajiBersih(Employee $employee): int
+  public function hitungGajiBersih(Employee $employee, int $potonganLain = 0): int
   {
-    return $employee->gaji_pokok
+    $hasil = $employee->gaji_pokok
       + $this->hitungTotalTunjangan($employee)
-      - $this->hitungPotonganBpjs($employee);
+      - $this->hitungPotonganBpjs($employee)
+      - $potonganLain;
+
+    // Perbaikan bug: gaji bersih tidak boleh bernilai negatif
+    return max(0, $hasil);
   }
 }
