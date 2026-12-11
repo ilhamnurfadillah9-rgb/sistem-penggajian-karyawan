@@ -6,7 +6,10 @@ use App\Models\Employee;
 
 class PayrollCalculator
 {
-  public const TARIF_BPJS = 0.01;
+  public function tarifBpjs(): float
+  {
+    return (float) config('payroll.tarif_bpjs');
+  }
 
   public function hitungTotalTunjangan(Employee $employee): int
   {
@@ -19,7 +22,7 @@ class PayrollCalculator
     $tunjanganTetap = (int) $employee->allowances()->where('jenis', 'jabatan')->sum('nominal');
     $dasar = $employee->gaji_pokok + $tunjanganTetap;
 
-    return (int) round($dasar * self::TARIF_BPJS);
+    return (int) round($dasar * $this->tarifBpjs());
   }
 
   public function hitungGajiBersih(Employee $employee): int
