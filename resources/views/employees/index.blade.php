@@ -32,6 +32,8 @@
                         <div class="d-flex gap-1">
                             <a href="{{ route('employees.allowances.index', $employee) }}"
                                class="btn btn-sm btn-info">Tunjangan</a>
+                               <a href="{{ route('employees.payroll', $employee) }}"
+   class="btn btn-sm btn-success">Slip Gaji</a>
                             <form action="{{ route('employees.destroy', $employee) }}" method="POST"
                                   onsubmit="return confirm('Hapus data karyawan ini?')">
                                 @csrf
